@@ -1,8 +1,0 @@
-wrangler.json
-wrangler.jsonc
-wrangler.toml
-.assetsignore
-README.md
-README.txt
-*.zip
-*.txt
