@@ -1,0 +1,10 @@
+wrangler.json
+wrangler.jsonc
+wrangler.toml
+README*
+*.zip
+*.txt
+.git
+.github
+.wrangler
+node_modules
