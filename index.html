@@ -8726,6 +8726,7 @@ const RVD=[['D-1','Dose calculators by weight and age','Check the arithmetic rul
 ['D-149','App works from both the GitHub address and the Cloudflare address','Installing from the Cloudflare address failed most likely because Cloudflare redirects index.html to the plain address, and the app was set to start at index.html and to store index.html for offline use. The app now starts at the plain address, no longer relies on index.html, never stores or serves a redirected page, installs even if a few figures are missing, and opens its offline copy for any page address. The same files work on both addresses. Each address keeps its own saved data: notes downloaded, reviewer details and unsent decisions do not move between the two addresses.','app',1],
 ['D-150','IMAM feeding calculators added (RUTF sachets, F-75 and F-100 volumes)','Two calculators built from the Zimbabwe IMAM guideline 2025 (Annex 8, Annex 9 and Annexes 14a to 14d), each table checked against the page images. Flagged for the authors: Annex 8 lists pregnant and lactating women together against two rows (5 and 6 sachets) without saying which is which; adult rows overlap at 44 kg; the calculator uses the row below for weights between rows. ReSoMal, weight-gain and target-weight calculators are still to do.','app',1],
 ['D-151','ReSoMal: IMAM recipe added, rehydration calculator built','The app’s ReSoMal recipe came from EDLIZ and differed from the IMAM 2025 guideline: EDLIZ gives 3 g of the vitamin and mineral mix, IMAM gives 1 red scoop (6 g) and adds 40 mmol of potassium per litre when no mineral mix is available, and warns against ReSoMal in suspected cholera or profuse watery diarrhoea. The IMAM recipe, the potassium fallback and the cholera warning are now shown beside the EDLIZ recipe, and the difference is listed in Where sources differ and flagged for the authors. A ReSoMal calculator (first 2 hours, 12-hour range, 2-hour reassessment from Table 22) was built from the guideline text and checked against the page images. Raised by the dietician reviewing the app.','app',1],
+['D-242','Ward trackers: matching babies recorded twice, and unnamed babies','The baby form now asks for the mother\u2019s full name. A baby with no name of their own is shown as \u201cBaby Jane Mombeshora\u201d and keeps that label until the mother confirms a name, even after discharge; a second baby of the same mother is shown as \u201c#2\u201d. When the name is entered later, the old label stays under \u201cPreviously\u201d. Adding a baby now checks the list for the same baby written differently (spelling, swapped names, mother\u2019s name, date of birth, weight) and asks before adding. Importing a colleague\u2019s update still joins exact matches, and now also flags near matches under \u201cpossible duplicates\u201d for you to join or keep apart; nothing similar is ever joined without your say. Shona spelling rules (y and i, v and w, sv and sh, rw and r, any vowel, Vongai and Vongaishe) came from a Shona speaker and are still being extended; Ndebele rules are still to come. Wards other than SCBU still match exact names only.'],
 ['D-241','Ward trackers tour clip re-recorded as the practice-ward walk-through','The Ward trackers tour clip now follows the setup guide: create a practice ward, see the invented patients, open one for the alert, plan and chart, then open Leader tools to the privacy and token settings and Make my real ward. The files tour-ward.mp4 and tour-ward.jpg in the fig folder were replaced.'],
 ['D-240','Tour clip on choosing a patient re-recorded','The \u201cChoose your patient\u201d tour clip now shows the full sequence: pick Child, open pneumonia, enter an age and weight, and watch the doses in the tables calculate. The clip file tour-patient.mp4 and its poster tour-patient.jpg in the fig folder were replaced.'],
 ['D-239','Tour the app: short video clips','A new Tour the app page, reached from the menu, the home screen and the footer, plays seven short muted clips recorded from the app itself: search, choosing the patient, calculators, the interaction checker, ward trackers (made-up patients and example thresholds), clicka.ai notes and the practical surgery companion. The clips load only when tapped, are not saved for offline use, and show a message if there is no connection. The service worker now lets video requests go straight to the network.'],
@@ -8959,7 +8960,7 @@ function rvItems(){if(RVC)return RVC;const L=[];
  DDW.forEach(w=>L.push({id:ddId(w),g:'B',t:'Caution by condition: '+w.med+' ('+w.cond+')',chk:'Check this caution against its sources. Level: '+w.lvl+'. Text: '+w.what,why:'Source: '+w.src+'. Written by Claude from the sources named.',pr:'Normal',fp:rvHash(rvJ(w)),link:'',two:1}));
  IX.forEach(x=>L.push({id:'C-'+x.id,g:'C',t:'Interaction: '+x.a+' + '+x.b,chk:'Check the severity (“'+x.sev+'”) and the advice against the sources and current national guidance. Advice: '+(x.act||'')+' Effect: '+(x.what||''),why:'Sources: '+(x.src||[]).join('; ')+'. Status: '+x.st,pr:'High',fp:rvHash(rvJ(x)),link:'ix'}));
  ALERTS.forEach(a=>L.push({id:'C-alert-'+a.id,g:'C',t:'Alert: '+a.title,chk:'Check the wording and the age limits of this alert.',why:'Wording from EDLIZ; the alert rule was written by Claude.',pr:a.id=='sepsis'?'High':'Normal',fp:rvHash(rvJ(a)),link:''}));
- const RVDL={'D-241':'ix','D-240':'ix','D-239':'ix','D-238':'ix','D-237':'ix','D-236':'ix','D-235':'ix','D-234':'ix','D-233':'ix','D-232':'ix','D-231':'ix','D-230':'ix','D-229':'ix','D-228':'ix','D-227':'ix','D-226':'ix','D-225':'ix','D-224':'ix','D-223':'ix','D-222':'ix','D-221':'ix','D-220':'ix','D-219':'ix','D-218':'ix','D-217':'ix','D-216':'ix','D-215':'ix','D-214':'ix','D-213':'ix','D-212':'ix','D-211':'ix','D-210':'ix','D-209':'ix','D-208':'ix','D-207':'ix','D-206':'ix','D-205':'ix','D-204':'ix','D-203':'ix','D-202':'ix','D-201':'ix','D-200':'ix','D-199':'ix','D-198':'ix','D-197':'ix','D-196':'ix','D-195':'ix','D-194':'ix','D-193':'ix','D-192':'ix','D-191':'ix','D-190':'ix','D-189':'ix','D-188':'ix','D-187':'ix','D-186':'ix','D-185':'ix','D-184':'ix','D-183':'ix','D-182':'ix','D-181':'ix','D-180':'ix','D-179':'ix','D-178':'ix','D-177':'ix','D-176':'ix','D-175':'ix','D-174':'ix','D-173':'ix','D-172':'ix','D-171':'ix','D-170':'ix','D-169':'ix','D-168':'ix','D-167':'ix','D-166':'ix','D-165':'ix','D-164':'ix','D-163':'ix','D-162':'ix','D-161':'ix','D-160':'ix','D-159':'ix','D-158':'ix','D-157':'ix','D-156':'ix','D-155':'ix','D-154':'ix','D-153':'ix','D-152':'ix','D-151':'ix','D-150':'ix','D-149':'ix','D-148':'ix','D-147':'ix','D-146':'ix','D-145':'ix','D-144':'ix','D-143':'ix','D-142':'ix','D-141':'ix','D-140':'ix','D-139':'ix','D-138':'ix','D-137':'ix','D-136':'ix','D-135':'ix','D-134':'ix','D-133':'ix','D-132':'ix','D-131':'ix','D-130':'ix','D-129':'ix','D-128':'ix','D-127':'ix','D-126':'ix','D-125':'ix','D-124':'ix','D-123':'ix','D-122':'ix','D-121':'ix','D-120':'ix','D-119':'ix','D-118':'ix','D-117':'ix','D-116':'ix','D-115':'ix','D-114':'ix','D-113':'ix','D-112':'ix','D-111':'ix','D-110':'ix','D-109':'ix','D-108':'ix','D-107':'ix','D-106':'ix','D-105':'ix','D-104':'ix','D-103':'ix','D-102':'ix','D-101':'ix','D-100':'ix','D-99':'ix','D-98':'ix','D-97':'ix','D-96':'ix','D-95':'ix','D-94':'ix','D-93':'ix','D-92':'ix','D-91':'ix','D-90':'ix','D-89':'ix','D-88':'ix','D-87':'ix','D-86':'ix','D-85':'ix','D-84':'ix','D-83':'ix','D-82':'ix','D-81':'ix','D-80':'ix','D-79':'ix','D-78':'ix','D-77':'ix','D-76':'ix','D-75':'ix','D-74':'ix','D-73':'ix','D-72':'ix','D-71':'ix','D-70':'ix','D-69':'ix','D-68':'ix','D-67':'ix','D-66':'ix','D-65':'ix','D-64':'ix','D-63':'ix','D-62':'ix','D-61':'ix','D-60':'ix','D-59':'ix','D-58':'ix','D-57':'ix','D-56':'ix','D-55':'ix','D-54':'ix','D-53':'ix','D-52':'ix','D-51':'ix','D-50':'ix','D-49':'ix','D-48':'ix','D-47':'ix','D-46':'ix','D-45':'ix','D-44':'ix','D-42':'algo','D-43':'ix','D-41':'calc-prevent','D-40':'calc-whocvd','D-2':'growth','D-3':'growth-cp','D-4':'growth','D-5':'calc-ssq','D-7':'cx-overview','D-9':'growth-cp','D-10':'mlr-uncomplicated','D-12':'calc-act','D-13':'growth','D-14':'meningitis','D-15':'mlr-uncomplicated','D-16':'jaundice','D-17':'anaes-general','D-18':'calc-infrate','D-19':'calc-fwd','D-20':'cv-htn','D-21':'gi-acid','D-22':'ren-uti-adult','D-23':'rh-infections','D-24':'dm-overview','D-25':'ne-infections','D-26':'mh-overview','D-27':'skin-bacterial','D-28':'burn-assess','D-29':'pain-adult','D-30':'eld-principles','D-31':'hae-anaemia','D-32':'fluids-general','D-33':'anaphylaxis','D-34':'poison-general','D-35':'surg-abdomen','D-36':'cancer-general','D-37':'adr-reporting','D-38':'interactions','D-39':'medlist'};
+ const RVDL={'D-242':'ix','D-241':'ix','D-240':'ix','D-239':'ix','D-238':'ix','D-237':'ix','D-236':'ix','D-235':'ix','D-234':'ix','D-233':'ix','D-232':'ix','D-231':'ix','D-230':'ix','D-229':'ix','D-228':'ix','D-227':'ix','D-226':'ix','D-225':'ix','D-224':'ix','D-223':'ix','D-222':'ix','D-221':'ix','D-220':'ix','D-219':'ix','D-218':'ix','D-217':'ix','D-216':'ix','D-215':'ix','D-214':'ix','D-213':'ix','D-212':'ix','D-211':'ix','D-210':'ix','D-209':'ix','D-208':'ix','D-207':'ix','D-206':'ix','D-205':'ix','D-204':'ix','D-203':'ix','D-202':'ix','D-201':'ix','D-200':'ix','D-199':'ix','D-198':'ix','D-197':'ix','D-196':'ix','D-195':'ix','D-194':'ix','D-193':'ix','D-192':'ix','D-191':'ix','D-190':'ix','D-189':'ix','D-188':'ix','D-187':'ix','D-186':'ix','D-185':'ix','D-184':'ix','D-183':'ix','D-182':'ix','D-181':'ix','D-180':'ix','D-179':'ix','D-178':'ix','D-177':'ix','D-176':'ix','D-175':'ix','D-174':'ix','D-173':'ix','D-172':'ix','D-171':'ix','D-170':'ix','D-169':'ix','D-168':'ix','D-167':'ix','D-166':'ix','D-165':'ix','D-164':'ix','D-163':'ix','D-162':'ix','D-161':'ix','D-160':'ix','D-159':'ix','D-158':'ix','D-157':'ix','D-156':'ix','D-155':'ix','D-154':'ix','D-153':'ix','D-152':'ix','D-151':'ix','D-150':'ix','D-149':'ix','D-148':'ix','D-147':'ix','D-146':'ix','D-145':'ix','D-144':'ix','D-143':'ix','D-142':'ix','D-141':'ix','D-140':'ix','D-139':'ix','D-138':'ix','D-137':'ix','D-136':'ix','D-135':'ix','D-134':'ix','D-133':'ix','D-132':'ix','D-131':'ix','D-130':'ix','D-129':'ix','D-128':'ix','D-127':'ix','D-126':'ix','D-125':'ix','D-124':'ix','D-123':'ix','D-122':'ix','D-121':'ix','D-120':'ix','D-119':'ix','D-118':'ix','D-117':'ix','D-116':'ix','D-115':'ix','D-114':'ix','D-113':'ix','D-112':'ix','D-111':'ix','D-110':'ix','D-109':'ix','D-108':'ix','D-107':'ix','D-106':'ix','D-105':'ix','D-104':'ix','D-103':'ix','D-102':'ix','D-101':'ix','D-100':'ix','D-99':'ix','D-98':'ix','D-97':'ix','D-96':'ix','D-95':'ix','D-94':'ix','D-93':'ix','D-92':'ix','D-91':'ix','D-90':'ix','D-89':'ix','D-88':'ix','D-87':'ix','D-86':'ix','D-85':'ix','D-84':'ix','D-83':'ix','D-82':'ix','D-81':'ix','D-80':'ix','D-79':'ix','D-78':'ix','D-77':'ix','D-76':'ix','D-75':'ix','D-74':'ix','D-73':'ix','D-72':'ix','D-71':'ix','D-70':'ix','D-69':'ix','D-68':'ix','D-67':'ix','D-66':'ix','D-65':'ix','D-64':'ix','D-63':'ix','D-62':'ix','D-61':'ix','D-60':'ix','D-59':'ix','D-58':'ix','D-57':'ix','D-56':'ix','D-55':'ix','D-54':'ix','D-53':'ix','D-52':'ix','D-51':'ix','D-50':'ix','D-49':'ix','D-48':'ix','D-47':'ix','D-46':'ix','D-45':'ix','D-44':'ix','D-42':'algo','D-43':'ix','D-41':'calc-prevent','D-40':'calc-whocvd','D-2':'growth','D-3':'growth-cp','D-4':'growth','D-5':'calc-ssq','D-7':'cx-overview','D-9':'growth-cp','D-10':'mlr-uncomplicated','D-12':'calc-act','D-13':'growth','D-14':'meningitis','D-15':'mlr-uncomplicated','D-16':'jaundice','D-17':'anaes-general','D-18':'calc-infrate','D-19':'calc-fwd','D-20':'cv-htn','D-21':'gi-acid','D-22':'ren-uti-adult','D-23':'rh-infections','D-24':'dm-overview','D-25':'ne-infections','D-26':'mh-overview','D-27':'skin-bacterial','D-28':'burn-assess','D-29':'pain-adult','D-30':'eld-principles','D-31':'hae-anaemia','D-32':'fluids-general','D-33':'anaphylaxis','D-34':'poison-general','D-35':'surg-abdomen','D-36':'cancer-general','D-37':'adr-reporting','D-38':'interactions','D-39':'medlist'};
  RVD.forEach(d=>L.push({id:d[0],g:'D',t:d[1],chk:d[2],why:'Basis: '+d[3],pr:d[4],fp:'',link:RVDL[d[0]]||''}));
  ALG.forEach(a=>L.push({id:'G-'+a.id,g:'G',t:a.name,chk:'Open the algorithm and follow every question and branch. Check each question, action, cut-off and page link against the source named, and check that nothing was added that the source does not say.',why:'Source: '+(a.src||'see the notes on the algorithm page')+'. Status shown on the page: '+(a.rv||'no status recorded')+(a.nb?'. Notes on the page: '+a.nb.join(' '):''),pr:'High',fp:rvHash(rvJ(a)),link:'alg-'+a.id,two:RVG2(a)}));
  NFL.forEach(n=>L.push({id:'F-'+n[0],g:'F',t:n[3]+': '+n[4].slice(0,70)+(n[4].length>70?'…':''),chk:'Open issue in the notes. Read the chapter, check the point against the source, and decide: approve the notes as they stand, approve with changes (say what), reject, or ask for a second opinion. Issue: '+n[4],why:'In '+n[5]+', chapter “'+n[3]+'”. Issue reference '+n[0]+'.',pr:/\d\s?(mg|mcg|g|mmol|units|mL|%)|dose/i.test(n[4])?'High':'Normal',fp:rvHash(n[4]),link:n[1]&&n[2]?'note-'+n[1]+'~'+n[2]:''}));
@@ -9929,7 +9930,7 @@ D.forEach(c=>c.blocks.forEach(b=>(b.rows||[]).forEach(r=>{if(typeof r=='string')
  if(r.m=='folic acid'&&r.d.includes('OR'))x.push('fa-freq');
  if(x.length)r.x=x})));
 function mtx(b){return `<div class="bar">${e(b.title)}</div><div class="wrap"><table><tr>${b.cols.map(c=>`<th>${c}</th>`).join('')}</tr>${b.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i==(b.li??1)?'l':''}">${c.map(s=>s.startsWith('**')?`<div><b>${e(s.slice(2))}</b></div>`:`<div>${e(s)}</div>`).join('')}</td>`).join('')}</tr>`).join('')}</table></div>${b.note?`<div class="note${isC(b.note)?' caut':''}"><i>${e(b.note)}</i></div>`:''}<p class="src">Source: ${CURSRC}</p>`}
-const VER='0.345',VDATE='8 December 2026';
+const VER='0.346',VDATE='8 December 2026';
 const FT=`clicka.ai v${VER} · content updated ${VDATE} · Higher Health. Confirm doses against the source before clinical use. <a href="javascript:rpOpen()">Report a problem</a> · <a href="javascript:updOpen()">Update the app</a> · <a href="javascript:location.hash='tour'">Tour the app</a>`;
 const DIS=[['For licensed health professionals only.','This app is a quick-reference aid. It does not replace clinical judgement, local protocols, or the official printed reference it draws from.'],['Check before you prescribe.','Doses and advice are taken from EDLIZ 2025 and may contain errors or may have changed since publication. Calculated doses are a convenience only. Always confirm the dose against the source and the patient’s condition (weight, age, kidney and liver function, allergies, other medicines) before use.'],['Differences from print.','Where this app differs from the printed source, the item is marked “differs from print” and listed in the Corrections log.'],['Interaction checker.','The interaction checker lists only the pairs entered in this app, taken from published guidance and shown with their source and review status. It covers HIV and TB medicines only so far. “None recorded” never means “safe”. Check the product label and a full interaction reference.'],['Cerebral palsy weights.','Weight estimates for children with cerebral palsy use growth charts of children with cerebral palsy in California (Life Expectancy Project 2011; Brooks et al., Pediatrics 2011), by GMFCS level and sex. They describe how such children have grown, not a target weight.'],['Estimated weight.','If the weight is estimated from age, the figure comes from WHO population weight-for-age lines (about right for age, or small for age as selected by the clinician) and may be wrong for an individual child, particularly one who is malnourished, oedematous, obese or unusually tall or short. Measure the weight whenever possible.'],['No emergency use.','The app is not for diagnosis in emergencies. In an emergency follow your facility’s protocols and seek senior help.'],['Source.','Content is drawn from EDLIZ 2025. This app is an independent work by Higher Health and is not an official publication of the EDLIZ owners.'],['Liability.','To the extent the law allows, the developer accepts no liability for harm arising from use of this app.'],['Version.',`Version ${VER}, content last updated ${VDATE}. Publisher: Higher Health. Contact: destaks1@gmail.com.`]];
 const LAYT={hiv2022:'MoHCC HIV 2022',tb2018:'MoHCC TB 2018'};
@@ -10139,14 +10140,14 @@ function scChart(b,E){const W=330,H=200,pl=46,pr=12,pt=12,pb=28,P=E.filter(x=>x.
  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Weight chart: '+P.length+' weights, birth weight '+b.bw+' g, discharge weight '+tg+' g" style="max-width:520px">'+g+'</svg>'}
 const SC_CSS='<style>.scw,.scm{border:1px solid #888;border-radius:6px;padding:8px 10px;margin:8px 0;font-size:.9em}.scm{border-width:2px}.scc{display:block;width:100%;text-align:left;border:1px solid #888;border-left-width:8px;border-radius:6px;padding:8px 10px;margin:6px 0;background:transparent;color:inherit;font:inherit;cursor:pointer}.scc.r{border-left-color:#b00020}.scc.a{border-left-color:#c77700}.scc.g{border-left-color:#1b7a3a}.scc.u{border-left-color:#888}.sck{display:inline-block;border:1px solid currentColor;border-radius:10px;padding:0 8px;font-size:.78em;font-weight:700;margin-left:6px;white-space:nowrap}.scc small,.scs{display:block;opacity:.8;font-size:.82em}.scf{margin:6px 0}.scf label.scl{display:block;font-size:.85em;font-weight:600;margin-bottom:2px}.scf input[type=text],.scf input[type=date],.scf input[type=number],.scf select,.scf textarea{width:100%;box-sizing:border-box;padding:7px;border:1px solid #888;border-radius:4px;font:inherit;font-size:16px;background:transparent;color:inherit}.scx label{display:block;margin:3px 0}.scb2{margin:8px 6px 8px 0}.sce{display:grid;grid-template-columns:3.4em 2.2em 4.6em 4.2em 1fr;gap:4px;padding:5px 2px;border-bottom:1px solid #8886;font-size:.88em;cursor:pointer}.scn{border-top:2px solid #888;margin-top:10px;padding-top:4px}#scb textarea.sct{width:100%;box-sizing:border-box;font-family:monospace;font-size:12px;background:transparent;color:inherit;border:1px solid #888;border-radius:4px}</style>';
 const scH=x=>String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-function scGo(v,id,d){if(v!='tok2')SC.qt=0;SC.v=v;if(id!==undefined)SC.id=id;SC.d=d||null;SC.msg='';scRender();scrollTo(0,0)}
+function scGo(v,id,d){if(v!='tok2')SC.qt=0;SC.v=v;if(v!='dup'&&v!='newb')SC.pend=null;if(id!==undefined)SC.id=id;SC.d=d||null;SC.msg='';scRender();scrollTo(0,0)}
 const SCKEEP=7,SCOUT=['Home','Transferred','Died','Other'],SCSS=['st','dd','do','dw','dn','dby','rd'];
 function scPurge(){let n=0;const td=scToday();Object.keys(SCD.b).forEach(i=>{const b=SCD.b[i];if(b.st=='out'&&b.dd&&scDay(b.dd,td)>SCKEEP){scLedger(b);delete SCD.b[i];Object.keys(SCD.t).forEach(k=>{if(SCD.t[k].b==i)delete SCD.t[k]});n++}});if(n)scSave();return n}
 async function scInit(){const qpt=window.__tok;window.__tok=null;if(!SC.pi){SC.pi=1;if(gPinOn())SC.pl=1}gIdleInit();if(SC.pl&&gVLocked()){if(qpt)window.__tok=qpt;scRender();return}SC.msg='';SC.tk=null;Object.values(SCM.w).forEach(scPrune);const ws=Object.values(SCM.w);if(ws.length==1){await scOpen(ws[0].id);SC.v=SC.locked?'locked':'list'}else{SC.v='wards'}scRender();if(qpt)gQrPrefill(qpt)}
 function scRender(){const el=document.getElementById('scb');if(!el)return;if(SC.pl&&gPinOn()){el.innerHTML=SC_CSS+gLockV();return}let h=SC_CSS;const V=SC.v;
  if(SC.msg)h+='<div class="scm" role="status">'+scH(SC.msg)+'</div>';
  if(V=='wards')h+=scWardsV();else if(V=='imp')h+=scImpV();else if(V=='ret')h+=gRetV();else if(V=='cen')h+=gCenV();else if(V=='pin')h+=gPinV();else if(V=='xin')h+=gXInV();else if(V=='scan')h+=gScanV();else if(!SC.w||!SCM.w[SC.w])h+=scWardsV();else if(SC.locked||V=='locked')h+=scLockedV();
- else h+=V=='lead'?scLeadV():V=='tok1'?scTok1V():V=='tok2'?scTok2V():V=='baby'?scBabyV():V=='dis'?scDisForm():V=='newb'?scBabyForm():V=='ent'?scEntForm():V=='rnd'?gRndForm():V=='xfer'?gXferV():V=='xshow'?gXShowV():V=='round'?gRoundV():V=='share'?scShareV():scList();
+ else h+=V=='lead'?scLeadV():V=='tok1'?scTok1V():V=='tok2'?scTok2V():V=='baby'?scBabyV():V=='dis'?scDisForm():V=='newb'?scBabyForm():V=='ent'?scEntForm():V=='rnd'?gRndForm():V=='xfer'?gXferV():V=='xshow'?gXShowV():V=='round'?gRoundV():V=='share'?scShareV():V=='dups'?scDpV():V=='dup'?scDupV():scDpBan()+scList();
  el.innerHTML=h;gRoHide(el)}
 function scList(){if(scPk()!='scbu')return gList();const bs=Object.values(SCD.b),A=bs.filter(b=>b.st!='out').map(b=>[b,scAn(b)]),O=bs.filter(b=>b.st=='out'),rk={r:0,a:1,u:2,g:3};
  A.sort((x,y)=>(rk[x[1].k2]-rk[y[1].k2])||((x[0].bed||'')>(y[0].bed||'')?1:-1));
@@ -10166,7 +10167,7 @@ function scBad(m){const el=document.getElementById('scerr');if(el){el.textConten
 function scSetMe(v){try{localStorage.setItem('scbu_me',v.trim())}catch(x){}gNameAdd(v)}
 function scWipe(){if(!confirm('Delete every baby and entry from this phone? This cannot be undone. Other phones keep their own copy.'))return;SCD={b:{},t:{},ls:0,sq:{},l:SCD.l||{}};scSave();SC.msg='All SCBU data was deleted from this phone.';scGo('list',null)}
 function scBabyV(){if(scPk()!='scbu')return gPatV();const b=SCD.b[SC.id];if(!b){SC.v='list';return scList()}const a=scAn(b),E=scEnts(b.id),R=E.slice().reverse();
- let h='<div class="scb2"><button class="dx" onclick="scGo(\'list\',null)">‹ All babies</button></div><h3>'+(b.bed?scH(b.bed)+' · ':'')+scH(b.n)+'</h3><p class="scs">Born '+scFmt(b.bd)+' · day '+Math.max(0,a.dl)+' · '+b.bw+' g'+(b.ga?' · '+b.ga+' weeks':'')+(b.sx?' · '+scH(b.sx):'')+' · '+(b.ff||8)+' feeds a day'+(b.st=='out'?' · <b>'+scH(b.do||'Left the unit')+(b.dd?', '+scFmt(b.dd):'')+(b.dw?', '+b.dw+' g':'')+'</b>'+(b.dn?' · '+scH(b.dn):'')+(b.dby?' · by '+scH(b.dby):''):'')+(b.rd?' · readmitted '+scFmt(b.rd):'')+'</p>';
+ let h='<div class="scb2"><button class="dx" onclick="scGo(\'list\',null)">‹ All babies</button></div><h3>'+(b.bed?scH(b.bed)+' · ':'')+scH(b.n)+'</h3>'+((b.nh&&b.nh.length)?'<p class="src">Previously: '+b.nh.map(x=>scH(x.t)).join(', ')+'</p>':'')+(b.mo&&!CLKID.isUnnamed({name:b.n})?'<p class="src">Mother: '+scH(b.mo)+'</p>':'')+'<p class="scs">Born '+scFmt(b.bd)+' · day '+Math.max(0,a.dl)+' · '+b.bw+' g'+(b.ga?' · '+b.ga+' weeks':'')+(b.sx?' · '+scH(b.sx):'')+' · '+(b.ff||8)+' feeds a day'+(b.st=='out'?' · <b>'+scH(b.do||'Left the unit')+(b.dd?', '+scFmt(b.dd):'')+(b.dw?', '+b.dw+' g':'')+'</b>'+(b.dn?' · '+scH(b.dn):'')+(b.dby?' · by '+scH(b.dby):''):'')+(b.rd?' · readmitted '+scFmt(b.rd):'')+'</p>';
  h+='<div class="scb2"><button class="dx" onclick="scGo(\'ent\',\''+b.id+'\')">+ Add today’s entry</button> <button class="dx" onclick="scGo(\'newb\',\''+b.id+'\')">Edit details</button> <button class="dx" onclick="scGo(\'share\',\''+b.id+'\');scBuild(\'one\')">Share this baby</button> <button class="dx" onclick="scLeave(\''+b.id+'\')">'+(b.st=='out'?'Readmit (back in the unit)':'Discharge…')+'</button>'+gXferBtn(b)+'</div>';
  h+=gCaseP(b)+gTfHtml(b);h+='<div class="scc '+a.k2+'" style="cursor:default"><b>'+a.lab+'</b><span class="scs">'+scH(a.o.rt||'')+'</span></div>';h+=gPlanHtml(b);
  h+='<div class="scn"><b>Weight chart</b>'+scChart(b,E)+'<p class="src">The solid line is this baby’s weights. Dashed: birth weight. Dotted: discharge weight (1600 g, or the birth weight if higher).</p></div>';
@@ -10193,9 +10194,10 @@ function scDisSave(id){const b=SCD.b[id],g=x=>document.getElementById(x).value,d
 function scReadmit(id){const b=SCD.b[id];if(!b)return;if(SCD.l)delete SCD.l[gCase(b)];const td=scToday(),by=scMe(),k=id+'|'+td,x=SCD.t[k];b.st='in';['dd','do','dw','dn','dby'].forEach(f=>delete b[f]);b.rd=td;b.su=Date.now();
  SCD.t[k]=x?Object.assign(x,{nt:((x.nt?x.nt+' ':'')+'Readmitted.'),u:Date.now()}):{b:id,d:td,w:null,cv:null,iv:null,ty:'',fg:[],nt:'Readmitted.',by:by,u:Date.now()};scSave();SC.msg='Back in the unit. Share an update so colleagues see it.';scGo('baby',id);SC.msg='Back in the unit. Share an update so colleagues see it.';scRender()}
 function scDelBaby(id){if(!confirm('Delete this baby and all entries from this phone? Other phones keep theirs. To close the record for everyone, use “Discharged or left” instead.'))return;delete SCD.b[id];Object.keys(SCD.t).forEach(k=>{if(SCD.t[k].b==id)delete SCD.t[k]});scSave();scGo('list',null)}
-function scBabyForm(){if(scPk()!='scbu')return gPatForm();const b=SC.id?SCD.b[SC.id]:null,v=b||{ff:8,bd:scToday()};
+function scBabyForm(){if(scPk()!='scbu')return gPatForm();const b=SC.id?SCD.b[SC.id]:null,v=b||(SC.pend&&SC.pend.o)||{ff:8,bd:scToday()},un=CLKID.isUnnamed({name:v.n});
  return '<div class="scb2"><button class="dx" onclick="scGo('+(b?'\'baby\',\''+b.id+'\'':'\'list\',null')+')">‹ Cancel</button></div><h3>'+(b?'Edit details':'Add a baby')+'</h3><div id="scerr" class="scm" role="alert" hidden></div>'
- +'<div class="scf"><label class="scl" for="sc_n">Baby’s name or label</label><input id="sc_n" type="text" value="'+scH(v.n)+'" placeholder="e.g. Baby of Chipo Moyo"></div>'
+ +'<div class="scf"><label class="scl" for="sc_mo">Mother’s full name</label><input id="sc_mo" type="text" value="'+scH(v.mo)+'" placeholder="e.g. Jane Mombeshora"></div>'
+ +'<div class="scf"><label class="scl" for="sc_n">Baby’s own name (leave blank until the mother confirms one)</label><input id="sc_n" type="text" value="'+scH(un?'':v.n)+'" placeholder="Blank: the baby is shown as “Baby Jane Mombeshora”"></div>'
  +'<div class="scf"><label class="scl" for="sc_bed">Cot or bed (optional)</label><input id="sc_bed" type="text" value="'+scH(v.bed)+'" placeholder="e.g. Cot 4"></div>'
  +'<div class="scf"><label class="scl" for="sc_bd">Date of birth</label><input id="sc_bd" type="date" value="'+scH(v.bd)+'"></div>'
  +'<div class="scf"><label class="scl" for="sc_bw">Birth weight (g)</label><input id="sc_bw" type="number" inputmode="numeric" value="'+scH(v.bw)+'" placeholder="e.g. 1300"></div>'
@@ -10203,12 +10205,18 @@ function scBabyForm(){if(scPk()!='scbu')return gPatForm();const b=SC.id?SCD.b[SC
  +'<div class="scf"><label class="scl" for="sc_sx">Sex (optional)</label><select id="sc_sx">'+['','Girl','Boy'].map(o=>'<option'+(o==(v.sx||'')?' selected':'')+'>'+o+'</option>').join('')+'</select></div>'
  +'<div class="scf"><label class="scl" for="sc_ff">Feeds a day</label><select id="sc_ff">'+[[8,'8 feeds (every 3 hours)'],[12,'12 feeds (every 2 hours)'],[6,'6 feeds (every 4 hours)']].map(o=>'<option value="'+o[0]+'"'+(o[0]==(v.ff||8)?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'
  +'<button class="dx" onclick="scBabySave()">Save</button>'}
-function scBabySave(){if(scPk()!='scbu')return gPatSave();const g=i=>document.getElementById(i).value,n=g('sc_n').trim(),bw=scNum(g('sc_bw')),ga=scNum(g('sc_ga')),bd=g('sc_bd');
- if(!n)return scBad('Enter a name or label for the baby.')
+function scBabySave(){if(scPk()!='scbu')return gPatSave();const g=i=>document.getElementById(i).value,mo0=g('sc_mo').trim(),bw=scNum(g('sc_bw')),ga=scNum(g('sc_ga')),bd=g('sc_bd'),old=SC.id&&SCD.b[SC.id]?SCD.b[SC.id]:null;let n=g('sc_n').trim(),mo=mo0;
+ if(!n&&old&&CLKID.isUnnamed({name:old.n}))n=old.n;
+ if(!n&&!mo)return scBad('Enter the baby’s name, or the mother’s full name so the baby is shown as “Baby <mother>”.');
+ if(!n)n=CLKID.babyLabel(mo,CLKID.heldLabels(Object.values(SCD.b).filter(b=>!old||b.id!=old.id).map(b=>({label:b.n,named:!CLKID.isUnnamed({name:b.n})}))));
+ if(!mo&&CLKID.isUnnamed({name:n}))mo=n.replace(/^\s*(baby|b\/o|bo|infant)\s*(of)?\s*/i,'').trim();
  if(!bd||bd>scToday())return scBad('Check the date of birth.')
  if(bw==null||bw<400||bw>5000)return scBad('Check the birth weight (400 to 5000 g).')
  if(ga!=null&&(ga<22||ga>42))return scBad('Check the gestational age (22 to 42 weeks).')
- const o=SC.id&&SCD.b[SC.id]?SCD.b[SC.id]:{id:scNewId(),st:'in'};Object.assign(o,{n:n,bed:g('sc_bed').trim(),bd:bd,bw:Math.round(bw),ga:ga==null?null:Math.round(ga),sx:g('sc_sx'),ff:+g('sc_ff'),u:Date.now()});SCD.b[o.id]=o;scSave();SC.msg='Saved.';scGo('baby',o.id);SC.msg='Saved.';scRender()}
+ const f={n:n,mo:mo,bed:g('sc_bed').trim(),bd:bd,bw:Math.round(bw),ga:ga==null?null:Math.round(ga),sx:g('sc_sx'),ff:+g('sc_ff')};
+ if(!old){const rec=scRec(f),r=CLKID.find(scIx(null),rec);if(r.band!='new'&&r.candidates.length){SC.pend={o:f,rec:rec};return scGo('dup',null)}SC.pend={o:f,rec:rec};return scBabyCommit()}
+ if(old.n!=n)f.nh=(old.nh||[]).concat([{t:old.n,d:scToday()}]);
+ Object.assign(old,f,{u:Date.now()});scSave();SC.msg='Saved.';scGo('baby',old.id);SC.msg='Saved.';scRender()}
 function scEntForm(){if(scPk()!='scbu')return gEntForm();const b=SCD.b[SC.id];if(!b)return scList();const d=SC.d||scToday(),x=SCD.t[b.id+'|'+d]||{},dl=Math.max(0,scDay(b.bd,d));let pr='';
  try{if(dl<=90)pr=ccOf('neofeed').eval({bw:String(b.bw),dl:String(dl),ga:b.ga?String(b.ga):'',ff:String(b.ff||8)}).rt}catch(e1){}
  return '<div class="scb2"><button class="dx" onclick="scGo(\'baby\',\''+b.id+'\')">‹ Cancel</button></div><h3>'+scH(b.n)+': entry</h3><div id="scerr" class="scm" role="alert" hidden></div>'
@@ -10253,7 +10261,7 @@ async function scBuild(k){scPurge();SC.k=k;SC.busy=1;SC.txt='';SC.cnt='';scRende
  ids=ids.filter(i=>SCD.b[i]);
  if(!ids.length){SC.busy=0;SC.txt='';SC.cnt='Nothing has changed since your last share. Choose “Whole ward” to send everything.';return scRender()}
  const B=ids.map(i=>SCD.b[i]),T=Object.values(SCD.t).filter(t=>ids.indexOf(t.b)>=0&&(k!='upd'||(t.u||0)>ls)),d=new Date(),seq=(w.seq||0)+1;SC.seq=seq;
- const code=await scEncW(w,tk,{v:1,w:w.id,at:Date.now(),by:me,sid:SCM.dev,seq:seq,b:B,t:T,cfg:(w.cfg&&(w.cfg.u>ls||k=='all'))?w.cfg:null},seq);
+ const code=await scEncW(w,tk,{v:1,w:w.id,at:Date.now(),by:me,sid:SCM.dev,seq:seq,b:B,t:T,cfg:(w.cfg&&(w.cfg.u>ls||k=='all'))?w.cfg:null,lk:(SCD.lk&&Object.keys(SCD.lk).length)?SCD.lk:undefined},seq);
  SC.txt='clicka.ai update · '+w.n+' · '+d.getDate()+' '+SCMON[d.getMonth()]+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'\n\nThis message is encrypted. To load it: copy the whole message, open clicka.ai, Ward trackers, Import, and paste. Only members with the ward token can read it.\n'+code;
  SC.cnt=B.length+' '+SCNOUN(B.length)+', '+T.length+(T.length==1?' entry':' entries');SC.busy=0;scRender()}
 function scShareV(){const b=SC.id?SCD.b[SC.id]:null;let h='<div class="scb2"><button class="dx" onclick="scGo('+(SC.id&&SCD.b[SC.id]?'\'baby\',\''+SC.id+'\'':'\'list\',null')+')">‹ Back</button></div><h3>Share with the team</h3>';
@@ -10267,28 +10275,487 @@ function scSend(m){const t=SC.txt;if(!t)return;const done=()=>{SCD.ls=Date.now()
  const fin=()=>{done();if(m==2)window.open('https://wa.me/','_blank')};
  try{navigator.clipboard.writeText(t).then(fin,()=>{const a=document.getElementById('sc_tx');a.focus();a.select();SC.msg='Select the text and copy it.';scRender()})}catch(x){const a=document.getElementById('sc_tx');a.focus();a.select()}}
 function scImpV(){return '<div class="scb2"><button class="dx" onclick="scGo(SC.w&&!SC.locked?\'list\':\'wards\',null)">‹ Back</button></div><h3>Import a colleague’s update</h3><p class="src">Copy the whole message from WhatsApp, paste it here and tap Read. You can paste several updates one after the other, and a token message too. Newer information replaces older information; nothing is deleted.</p><div id="scerr" class="scm" role="alert" hidden></div><textarea id="sc_in" class="sct" rows="9" placeholder="Paste here"></textarea><div class="scb2"><button class="dx" onclick="scImportAny()">Read and merge</button></div>'}
+/* ---- v0.346: identity engine, tested on invented patients (identity-report.txt) ---- */
+/* clicka.ai identity engine v0.1 (draft, not yet in the app)
+ *
+ * Purpose: decide whether a new patient record is the same person as a record already held.
+ * It never merges anything. It returns candidates with a score, a band and the reasons,
+ * and a person makes the final decision in the middle band.
+ *
+ * Bands:  link    very strong match, safe to offer as "same patient" with one tap
+ *         review  possible match: show side by side and ask the patient
+ *         new     no convincing match: create a new record
+ *
+ * Safety rules built in:
+ *  - two different national ID numbers, or two clearly different first names, can never reach "link"
+ *  - two equally good candidates never reach "link" (the register may already hold a duplicate)
+ *  - dates of birth marked as estimated count for less
+ *
+ * Spelling rules for Shona and Ndebele names (phon) are a first draft and need review by
+ * Shona and Ndebele speakers. They only help a score; they never decide on their own.
+ *
+ * Record fields (all optional except that something must be given):
+ *   first, last   or   name (one string)
+ *   sex ('M'|'F'), dob ('YYYY-MM-DD'), dobEst (true if the date is an estimate)
+ *   phone, nid (national ID), id (our own ID), ext (an outside ID such as Impilo's)
+ *   mother (mother's or guardian's name), village
+ */
+(function (root) {
+  'use strict';
+  var E = {};
+
+  /* ---------- text ---------- */
+  function strip(s) {
+    s = String(s == null ? '' : s);
+    try { s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) {}
+    return s;
+  }
+  E.normText = function (s) {
+    return strip(s).toLowerCase().replace(/[’'`´.]/g, '').replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+  };
+  var SKIP = { mr: 1, mrs: 1, miss: 1, ms: 1, dr: 1, baby: 1, infant: 1, master: 1, of: 1 };
+  function tokens(s) { return E.normText(s).split(' ').filter(function (t) { return t && !SKIP[t]; }); }
+
+  /* spelling-insensitive key for one name token (draft rules) */
+  function phon(t) {
+    return t
+      .replace(/ph/g, 'p').replace(/th/g, 't').replace(/kh/g, 'k')
+      .replace(/([bdmnv])h/g, '$1')
+      .replace(/ck/g, 'k')
+      .replace(/y/g, 'i')
+      .replace(/(.)\1+/g, '$1');
+  }
+  E.phon = phon;
+  /* Shona confusions reported by a Shona speaker: any vowel can be swapped, moved or dropped;
+     w/v, sv/sh, rw/r, gw/g, hw/w are confused. skel1 keeps the consonant shape and treats
+     all vowels alike; skel2 keeps consonants only. */
+  function skel1(t) {
+    return phon(t).replace(/ngw/g, 'ng').replace(/gw/g, 'g').replace(/hw/g, 'w').replace(/rw/g, 'r')
+      .replace(/sv/g, 's').replace(/sh/g, 's').replace(/v/g, 'w').replace(/[aeiou]+/g, 'a');
+  }
+  function skel2(t) { return skel1(t).replace(/a/g, ''); }
+  /* colloquial short forms: Vongai / Vongaishe, Tina / Tinashe. Add more endings here. */
+  var SHORT_END = ['she', 'ishe'];
+
+  function jaro(a, b) {
+    if (a === b) return 1;
+    var la = a.length, lb = b.length;
+    if (!la || !lb) return 0;
+    var md = Math.max(0, Math.floor(Math.max(la, lb) / 2) - 1);
+    var ma = new Array(la), mb = new Array(lb), m = 0, i, j;
+    for (i = 0; i < la; i++) {
+      var lo = Math.max(0, i - md), hi = Math.min(lb - 1, i + md);
+      for (j = lo; j <= hi; j++) {
+        if (!mb[j] && a[i] === b[j]) { ma[i] = mb[j] = true; m++; break; }
+      }
+    }
+    if (!m) return 0;
+    var t = 0, k = 0;
+    for (i = 0; i < la; i++) {
+      if (ma[i]) { while (!mb[k]) k++; if (a[i] !== b[k]) t++; k++; }
+    }
+    t /= 2;
+    return (m / la + m / lb + (m - t) / m) / 3;
+  }
+  function jw(a, b) {
+    var j = jaro(a, b), p = 0;
+    while (p < 4 && p < a.length && p < b.length && a[p] === b[p]) p++;
+    return j + p * 0.1 * (1 - j);
+  }
+  /* similarity of two name tokens, 0..1 */
+  function nameSim(a, b) {
+    if (!a || !b) return null;
+    if (a === b) return 1;
+    if (a.length === 1 || b.length === 1) return a[0] === b[0] ? 0.6 : 0;
+    var s = jw(a, b), pa = phon(a), pb = phon(b);
+    if (pa === pb) s = Math.max(s, 0.97);
+    else s = Math.max(s, jw(pa, pb) * 0.99);
+    var sh = pa.length <= pb.length ? pa : pb, lg = pa.length <= pb.length ? pb : pa;
+    if (sh.length >= 4 && lg.indexOf(sh) === 0 && SHORT_END.indexOf(lg.slice(sh.length)) >= 0) s = Math.max(s, 0.95);
+    var k1a = skel1(a), k1b = skel1(b);
+    if (k1a === k1b && k1a.length >= 4) s = Math.max(s, 0.93);
+    else {
+      var k2a = skel2(a), k2b = skel2(b);
+      if (k2a === k2b && k2a.length >= 3 && Math.abs(a.length - b.length) <= 1) s = Math.max(s, 0.9);
+    }
+    return s;
+  }
+  E.nameSim = nameSim;
+
+  function edit1(a, b) { /* true if one edit (or one swap) apart */
+    if (a === b) return false;
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > 1) return false;
+    var i = 0; while (i < la && i < lb && a[i] === b[i]) i++;
+    if (la === lb) {
+      if (a.slice(i + 1) === b.slice(i + 1)) return true;
+      if (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2)) return true;
+      return false;
+    }
+    if (la > lb) return a.slice(i + 1) === b.slice(i);
+    return b.slice(i + 1) === a.slice(i);
+  }
+
+  /* ---------- record clean-up ---------- */
+  function digits(s) { return String(s == null ? '' : s).replace(/\D+/g, ''); }
+  function nidNorm(s) { return String(s == null ? '' : s).toUpperCase().replace(/[^0-9A-Z]/g, ''); }
+  function parseDob(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    return { y: +m[1], m: +m[2], d: +m[3] };
+  }
+  var PH = /^\s*(baby|b\/o|bo|infant|twin\s*\d?)\b/i;
+  E.isUnnamed = function (r) {
+    if (r.unnamed) return true;
+    if (r.name && PH.test(r.name)) return true;
+    return !r.name && !(r.first && String(r.first).trim().length > 0) && !(r.last && String(r.last).trim().length > 0) && !!r.mother;
+  };
+  E.prep = function (r) {
+    var ph = E.isUnnamed(r);
+    if (ph) r = Object.assign({}, r, { name: undefined, first: '', last: '', mother: r.mother || String(r.name || '').replace(/^\s*(baby|b\/o|bo|infant|twin\s*\d?)\s*(of)?\s*/i, '') });
+    var first = r.first, last = r.last, mid = [];
+    if (first == null && last == null && r.name) {
+      var t = tokens(r.name);
+      if (t.length === 1) { last = t[0]; first = ''; }
+      else if (t.length > 1) { first = t[0]; last = t[t.length - 1]; mid = t.slice(1, -1); }
+    } else { first = tokens(first || '').join(' '); last = tokens(last || '').join(' '); }
+    var p = {
+      raw: r, ph: ph, bw: +r.bw > 0 ? +r.bw : 0, order: +r.order > 0 ? +r.order : 0, motherId: E.normId(r.motherId || ''),
+      first: first || '', last: last || '', mid: mid,
+      sex: r.sex === 'M' || r.sex === 'F' ? r.sex : '',
+      dob: parseDob(r.dob), dobEst: !!r.dobEst,
+      phone: digits(r.phone).slice(-9), nid: nidNorm(r.nid),
+      id: E.normId(r.id || ''), ext: nidNorm(r.ext),
+      mother: tokens(r.mother || '').join(' '),
+      village: E.normText(r.village || '')
+    };
+    if (p.phone.length < 7) p.phone = '';
+    if (p.nid.length < 6) p.nid = '';
+    return p;
+  };
+
+  /* ---------- scoring ---------- */
+  function band(sim, hi, mid, lo, wHi, wMid, wLo, wNone) {
+    return sim >= 0.97 ? wHi : sim >= 0.9 ? wMid : sim >= 0.8 ? wLo : wNone;
+  }
+  function nameFields(a, b) {
+    /* choose the orientation (normal or first and last swapped) that agrees best */
+    var sF = nameSim(a.first, b.first), sL = nameSim(a.last, b.last);
+    var xF = nameSim(a.first, b.last), xL = nameSim(a.last, b.first);
+    var normal = (sF == null ? 0 : sF) + (sL == null ? 0 : sL);
+    var swapped = (xF == null ? 0 : xF) + (xL == null ? 0 : xL) - 0.15;
+    if (swapped > normal + 0.2) return { first: xF, last: xL, swapped: true };
+    return { first: sF, last: sL, swapped: false };
+  }
+  function dobCompare(a, b) {
+    if (!a || !b) return null;
+    if (a.y === b.y && a.m === b.m && a.d === b.d) return 'same';
+    if (a.y === b.y && a.m === b.d && a.d === b.m && a.m <= 12 && a.d <= 12) return 'swap';
+    if (a.m === b.m && a.d === b.d && (Math.abs(a.y - b.y) === 1 || sameDigitsSwapped(a.y, b.y))) return 'near';
+    if (a.y === b.y && a.m === b.m && (Math.abs(a.d - b.d) === 1 || sameDigitsSwapped(a.d, b.d))) return 'near';
+    if (a.y === b.y && a.d === b.d && Math.abs(a.m - b.m) === 1) return 'near';
+    if (a.y === b.y) return 'year';
+    return 'diff';
+  }
+  function sameDigitsSwapped(x, y) {
+    var a = String(x), b = String(y);
+    if (a.length !== b.length) return false;
+    for (var i = 0; i < a.length - 1; i++) {
+      if (a[i] !== b[i]) return a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
+    }
+    return false;
+  }
+
+  /* An unnamed baby ("Baby of Chipo Moyo") is identified by mother, birth date, sex and weight,
+     never by the baby's name or surname, because babies often carry the father's surname.
+     Two babies who differ in nothing but the name are never linked automatically (twins). */
+  function scoreBaby(a, b) {
+    var s = 0, why = [], veto = [], m = null;
+    if (a.motherId && b.motherId) { if (a.motherId === b.motherId) { s += 12; why.push("Same mother's clicka.ai ID"); } else { s -= 8; veto.push('mother'); } }
+    if (a.mother && b.mother) {
+      var ta = a.mother.split(' '), tb = b.mother.split(' ');
+      var f = nameFields({ first: ta[0], last: ta[ta.length - 1] }, { first: tb[0], last: tb[tb.length - 1] });
+      m = (Math.max(f.first || 0, 0) + Math.max(f.last || 0, 0)) / 2;
+      if (m >= 0.9) { s += 8; why.push("Mother's name matches"); } else if (m >= 0.75) { s += 3; why.push("Mother's name is spelled a little differently"); } else { s -= 4; why.push("Mother's name differs"); }
+    } else if (!(a.motherId && b.motherId)) why.push("Mother's name missing on one record");
+    var dc = dobCompare(a.dob, b.dob);
+    if (dc === 'same') { s += 7; why.push('Date of birth matches'); }
+    else if (dc === 'swap') { s += 2; why.push('Date of birth has day and month swapped'); }
+    else if (dc === 'near') { s += 1; why.push('Date of birth is one digit off'); }
+    else if (dc) { s -= 6; why.push('Date of birth differs'); }
+    if (a.sex && b.sex) { if (a.sex === b.sex) s += 1.5; else { s -= 3; why.push('Sex differs'); } }
+    if (a.bw && b.bw) {
+      var d = Math.abs(a.bw - b.bw);
+      if (d <= 50) { s += 2.5; why.push('Birth weight matches'); } else if (d > 150) { s -= 3; why.push('Birth weight differs'); }
+    }
+    if (a.order && b.order) { if (a.order === b.order) { s += 3; why.push('Same birth order'); } else { s -= 6; why.push('Different birth order (twin?)'); } }
+    if (a.id && b.id && a.id === b.id) { s += 20; why.push('Same clicka.ai ID'); }
+    if (a.ext && b.ext && a.ext === b.ext) { s += 20; why.push('Same outside ID'); }
+    return { score: s, reasons: why, veto: veto };
+  }
+
+  /* Score a pair of prepared records. Returns {score, reasons, veto} */
+  E.scorePair = function (a, b, opt) {
+    opt = opt || {};
+    if (a.ph || b.ph) return scoreBaby(a, b);
+    var s = 0, why = [], veto = [];
+    var f = nameFields(a, b);
+    var fr = opt.freq || {};
+    /* surname */
+    if (f.last != null) {
+      var w = band(f.last, 0, 0, 0, 4, 2.5, 0.5, -4);
+      if (f.last < 0.8 && f.last >= 0.7) w = -1;
+      if (f.last >= 0.9) {
+        var p = fr[phon(a.last)] || 0, bonus = Math.max(-1.5, Math.min(1.5, Math.log(0.01 / Math.max(p, 0.001)) / Math.LN2));
+        w += bonus;
+      }
+      s += w;
+      why.push((f.last >= 0.97 ? 'Surname matches' : f.last >= 0.8 ? 'Surname is spelled a little differently' : 'Surname differs') + (f.swapped ? ' (names in a different order)' : ''));
+    }
+    /* first name */
+    if (f.first != null) {
+      var w2 = band(f.first, 0, 0, 0, 4, 2.5, 0.5, -5);
+      if (f.first >= 0.7 && f.first < 0.8) w2 = -1.5;
+      if (f.first === 0.6) w2 = 0.5;
+      s += w2;
+      if (f.first >= 0.97 || f.first === 0.6) why.push('First name matches' + (f.first === 0.6 ? ' (initial only)' : ''));
+      else if (f.first >= 0.8) why.push('First name is spelled a little differently');
+      else { why.push('First name differs'); if (a.first.length > 1 && b.first.length > 1) veto.push('first name'); }
+    }
+    /* sex */
+    if (a.sex && b.sex) { if (a.sex === b.sex) s += 0.5; else { s -= 2.5; why.push('Sex differs'); } }
+    /* date of birth */
+    var dc = dobCompare(a.dob, b.dob), est = a.dobEst || b.dobEst;
+    if (dc) {
+      var wd = 0;
+      if (est) {
+        var dy = Math.abs(a.dob.y - b.dob.y);
+        wd = dy <= 2 ? (dc === 'same' ? 2.5 : 1) : -3;
+        why.push(dy <= 2 ? 'Estimated date of birth is close' : 'Estimated date of birth is far apart');
+      } else if (dc === 'same') { wd = 6; why.push('Date of birth matches'); }
+      else if (dc === 'swap') { wd = 3; why.push('Date of birth has day and month swapped'); }
+      else if (dc === 'near') { wd = 1.5; why.push('Date of birth is one digit or one year off'); }
+      else if (dc === 'year') { wd = 0; why.push('Same year of birth, different day'); }
+      else { wd = -4; why.push('Date of birth differs'); }
+      s += wd;
+    }
+    /* identifiers */
+    if (a.nid && b.nid) {
+      if (a.nid === b.nid) { s += 20; why.push('National ID matches'); }
+      else if (edit1(a.nid, b.nid)) { s += 6; why.push('National ID is one character different'); }
+      else { s -= 8; why.push('National ID differs'); veto.push('national ID'); }
+    }
+    if (a.id && b.id && a.id === b.id) { s += 20; why.push('Same clicka.ai ID'); }
+    if (a.ext && b.ext && a.ext === b.ext) { s += 20; why.push('Same outside ID'); }
+    if (a.phone && b.phone && a.phone === b.phone) { s += 5; why.push('Phone number matches'); }
+    else if (a.phone && b.phone) s -= 0.5;
+    if (a.bw && b.bw) { var dbw = Math.abs(a.bw - b.bw); if (dbw <= 30) { s += 2.5; why.push('Birth weight matches'); } else if (dbw > 150) { s -= 2; why.push('Birth weight differs'); } }
+    /* guardian and place */
+    if (a.mother && b.mother) {
+      var tm = nameSim(a.mother.split(' ')[0], b.mother.split(' ')[0]), tl = nameSim(a.mother.split(' ').pop(), b.mother.split(' ').pop());
+      var m2 = Math.max(tm || 0, 0) * 0.5 + Math.max(tl || 0, 0) * 0.5;
+      if (m2 >= 0.9) { s += 3; why.push("Mother's name matches"); } else if (m2 >= 0.75) s += 1; else s -= 1.5;
+    }
+    if (a.village && b.village) {
+      var sv = nameSim(a.village, b.village);
+      if (sv >= 0.9) { s += 1; why.push('Same village or suburb'); } else s -= 0.3;
+    }
+    return { score: s, reasons: why, veto: veto };
+  };
+
+  /* ---------- register index ---------- */
+  function keysOf(p) {
+    var k = [];
+    if (p.last) k.push('L' + phon(p.last));
+    if (p.first && p.first.length > 1) k.push('F' + phon(p.first));
+    if (p.dob) k.push('D' + p.dob.y + '-' + p.dob.m + '-' + p.dob.d, 'Y' + p.dob.y);
+    if (p.phone) k.push('P' + p.phone);
+    if (p.nid) k.push('N' + p.nid);
+    if (p.id) k.push('I' + p.id);
+    if (p.ext) k.push('X' + p.ext);
+    if (p.mother) k.push('M' + phon(p.mother.split(' ').pop()));
+    return k;
+  }
+  /* keys that are specific enough to use alone for finding candidates */
+  function blockKeys(p) {
+    var k = [];
+    if (p.last && p.first && p.first.length > 1) k.push('LF' + phon(p.last) + '|' + phon(p.first).charAt(0));
+    if (p.last && p.dob) k.push('LD' + phon(p.last) + '|' + p.dob.y);
+    if (p.first && p.first.length > 1 && p.dob) k.push('FD' + phon(p.first) + '|' + p.dob.y);
+    if (p.last && p.first && p.first.length > 1) { k.push('SW' + phon(p.first) + '|' + phon(p.last).charAt(0)); }
+    if (p.last) k.push('LL' + phon(p.last));
+    if (p.mother && p.dob) k.push('MD' + phon(p.mother.split(' ').pop()) + '|' + p.dob.y + '-' + p.dob.m + '-' + p.dob.d);
+    if (p.motherId) k.push('MI' + p.motherId);
+    if (p.dob && !p.dobEst) k.push('DT' + p.dob.y + '-' + p.dob.m + '-' + p.dob.d);
+    if (p.mother) k.push('MM' + phon(p.mother.split(' ').pop()) + '|' + (p.dob ? p.dob.y : ''));
+    var nm = [p.first, p.last].filter(function (x) { return x && x.length > 1; });
+    nm.forEach(function (x) { k.push('PF' + phon(x).slice(0, 3) + '|' + (p.dob ? p.dob.y : '')); });
+    if (p.phone) k.push('P' + p.phone);
+    if (p.nid) k.push('N' + p.nid);
+    if (p.id) k.push('I' + p.id);
+    if (p.ext) k.push('X' + p.ext);
+    return k;
+  }
+  E.index = function (records) {
+    var ix = { recs: [], map: {}, freq: {} };
+    ix.n = 0;
+    E.add(ix, records);
+    return ix;
+  };
+  E.add = function (ix, records) {
+    records.forEach(function (r) {
+      var p = E.prep(r), i = ix.recs.length;
+      ix.recs.push(p);
+      blockKeys(p).forEach(function (k) { (ix.map[k] = ix.map[k] || []).push(i); });
+      if (p.last) { var f = phon(p.last); ix.freq[f] = (ix.freq[f] || 0) + 1; }
+    });
+    ix.n = ix.recs.length;
+    ix.share = {};
+    for (var f in ix.freq) ix.share[f] = ix.freq[f] / Math.max(ix.n, 1);
+  };
+
+  /* thresholds chosen on the synthetic test set; see identity-report.txt */
+  E.LINK = 17; E.REVIEW = 8; E.MARGIN = 4;
+
+  /* Find the best matches for one new record. */
+  E.find = function (ix, rec, opt) {
+    opt = opt || {};
+    var LINK = opt.link || E.LINK, REVIEW = opt.review || E.REVIEW, MARGIN = opt.margin == null ? E.MARGIN : opt.margin;
+    var p = E.prep(rec), seen = {}, cands = [];
+    blockKeys(p).forEach(function (k) {
+      var arr = ix.map[k];
+      if (!arr || arr.length > 400) return;
+      arr.forEach(function (i) { seen[i] = 1; });
+    });
+    Object.keys(seen).forEach(function (i) {
+      var r = E.scorePair(p, ix.recs[i], { freq: ix.share });
+      cands.push({ index: +i, record: ix.recs[i].raw, score: r.score, reasons: r.reasons, veto: r.veto });
+    });
+    cands.sort(function (a, b) { return b.score - a.score; });
+    cands = cands.slice(0, opt.top || 5);
+    var top = cands[0], second = cands[1], out = 'new';
+    if (top) {
+      if (top.score >= REVIEW) out = 'review';
+      if (top.score >= LINK && !top.veto.length && (!second || top.score - second.score >= MARGIN)) out = 'link';
+    }
+    return { band: out, candidates: cands.filter(function (c) { return c.score >= REVIEW - 3; }) };
+  };
+
+  /* ---------- clicka.ai ID ---------- */
+  /* 8 random characters from a 32-letter alphabet with no 0/O, 1/I/L or U, plus one check
+     character. Written as  AAA-XXXX-XXXX-C  where AAA is the hospital's own code. The ID
+     carries no personal information, so a lost card or a photographed QR code reveals nothing. */
+  var A = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  function checkChar(s) {
+    var f = 2, sum = 0, n = 32, i;
+    for (i = s.length - 1; i >= 0; i--) {
+      var cp = A.indexOf(s.charAt(i)); if (cp < 0) return null;
+      var add = f * cp; f = f === 2 ? 1 : 2;
+      sum += Math.floor(add / n) + (add % n);
+    }
+    return A.charAt((n - (sum % n)) % n);
+  }
+  E.checkChar = checkChar;
+  E.normId = function (s) {
+    s = String(s == null ? '' : s).toUpperCase().replace(/[^0-9A-Z]/g, '');
+    return s.replace(/O/g, '0').replace(/[IL]/g, '1').replace(/U/g, 'V');
+  };
+  E.newId = function (prefix, rnd) {
+    var s = '', i, b = new Uint8Array(8);
+    if (rnd) { for (i = 0; i < 8; i++) b[i] = Math.floor(rnd() * 32); }
+    else if (root.crypto && root.crypto.getRandomValues) root.crypto.getRandomValues(b);
+    else for (i = 0; i < 8; i++) b[i] = Math.floor(Math.random() * 32);
+    for (i = 0; i < 8; i++) s += A.charAt(b[i] % 32);
+    s += checkChar(s);
+    return E.fmtId(String(prefix || 'CLK').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4) + s);
+  };
+  E.fmtId = function (c) { /* PPP-XXXX-XXXX-C */
+    var n = E.normId(c), body = n.slice(-9);
+    return n.slice(0, n.length - 9) + '-' + body.slice(0, 4) + '-' + body.slice(4, 8) + '-' + body.slice(8);
+  };
+  /* true if the check character is right; catches nearly every single typo and swap */
+  E.validId = function (c) {
+    var n = E.normId(c);
+    if (n.length < 12) return false;
+    var body = n.slice(-9);
+    return checkChar(body.slice(0, 8)) === body.charAt(8);
+  };
+  /* what a QR code or barcode holds: the ID and nothing else */
+  E.qrText = function (id) { return 'CLK-ID:' + E.fmtId(id); };
+  E.fromQr = function (t) { var m = /^CLK-ID:(.+)$/.exec(String(t || '').trim()); return m ? E.fmtId(m[1]) : null; };
+
+  /* ---------- the mother-based label ("B/O Chipo Moyo") ----------
+     The label is only a temporary display name. The clicka.ai ID is the identity.
+     Wards write "Baby Jane Mombeshora" (also accepted: B/O, Baby of, Infant of). A label is HELD
+     until the mother confirms a name, which may be weeks after discharge, so it is NOT released at
+     discharge. It is released only when the baby is named. If it is still held when the same
+     mother has another baby, the lowest free number is used. */
+  function title(s) { return E.normText(s).replace(/(^|\s)([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+  E.babyLabel = function (mother, held, extra) {
+    var base = 'Baby ' + title(mother) + (extra ? ' (' + extra + ')' : ''), l = base, i = 2;
+    held = held || [];
+    while (held.indexOf(l) >= 0) { l = base + ' #' + i; i++; }
+    return l;
+  };
+  /* labels currently held, from a list of baby records {label, named, closed} */
+  E.heldLabels = function (babies) {
+    return babies.filter(function (b) { return b.label && !b.named; }).map(function (b) { return b.label; });
+  };
+  /* name a baby: same record, same ID. The label moves into the name history. */
+  E.nameBaby = function (baby, first, last, when) {
+    var names = (baby.names || []).slice();
+    if (baby.label) names.push({ text: baby.label, kind: 'label', until: when || null });
+    return Object.assign({}, baby, { first: first, last: last, named: true, names: names, label: null });
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = E; else root.CLKID = E;
+})(typeof window !== 'undefined' ? window : this);
+
+/* ---- end identity engine ---- */
+
+function scRec(b){return{name:b.n,mother:b.mo||'',dob:b.bd,sex:b.sx=='Girl'?'F':b.sx=='Boy'?'M':'',bw:b.bw,_id:b.id}}
+function scIx(skip){return CLKID.index(Object.values(SCD.b).filter(b=>b.id!=skip).map(scRec))}
+const scPair=(a,b)=>[a,b].sort().join('|');
+function scDpL(){SCD.dp=(SCD.dp||[]).filter(p=>SCD.b[p[0]]&&SCD.b[p[1]]&&(SCD.dn||[]).indexOf(scPair(p[0],p[1]))<0);return SCD.dp}
+function scDpBan(){if(scPk()!='scbu'||SC.locked)return '';const n=scDpL().length;return n?'<div class="scn"><b>'+n+' possible duplicate '+(n==1?'baby':'babies')+'</b><p class="src">Two records may be the same baby written down differently.</p><button class="dx" onclick="scGo(\'dups\',null)">Check now</button></div>':''}
+function scSumB(b){return scH(b.n)+(b.mo&&CLKID.isUnnamed({name:b.n})==false?' · mother '+scH(b.mo):'')+' · born '+scFmt(b.bd)+' · '+b.bw+' g'+(b.sx?' · '+scH(b.sx):'')+(b.bed?' · '+scH(b.bed):'')}
+function scLink(k,d,q){const K=SCD.b[k],D=SCD.b[d];if(!K||!D||k==d)return;SCD.lk=SCD.lk||{};SCD.lkd=SCD.lkd||{};SCD.lkd[d]={r:JSON.parse(JSON.stringify(D)),w:Date.now()};
+ const nw=(D.u||0)>(K.u||0),A=nw?D:K,B=nw?K:D,o=Object.assign({},B,A,{id:k});Object.keys(B).forEach(x=>{if(o[x]===''||o[x]==null)o[x]=B[x]});
+ if(CLKID.isUnnamed({name:o.n})&&!CLKID.isUnnamed({name:B.n})){o.n=B.n;o.mo=o.mo||B.mo}
+ o.ak=[...new Set((K.ak||[]).concat(D.ak||[],[d]))];const nh=(K.nh||[]).concat(D.nh||[]),have=x=>nh.some(y=>y.t==x);[K.n,D.n].forEach(x=>{if(x&&x!=o.n&&!have(x))nh.push({t:x,d:scToday()})});o.nh=nh;o.u=Date.now();
+ Object.keys(SCD.t).forEach(i=>{const e=SCD.t[i];if(e.b==d){delete SCD.t[i];const nk=scTk(k,e),x=SCD.t[nk];if(!x||(e.u||0)>(x.u||0))SCD.t[nk]=Object.assign({},e,{b:k})}});
+ SCD.b[k]=o;delete SCD.b[d];SCD.lk[d]=k;SCD.dp=(SCD.dp||[]).filter(p=>p.indexOf(d)<0);if(!q)scSave()}
+function scDpV(){const L=scDpL();let h='<div class="scb2"><button class="dx" onclick="scGo(\'list\',null)">‹ All babies</button></div><h3>Possible duplicates</h3><p class="src">Nothing is joined until you say so. “Same baby” joins the two records and keeps every entry. “Different babies” stops this pair being suggested again.</p>';
+ if(!L.length)return h+'<p>No possible duplicates.</p>';
+ L.forEach((p,i)=>{const a=SCD.b[p[0]],b=SCD.b[p[1]],r=CLKID.scorePair(CLKID.prep(scRec(a)),CLKID.prep(scRec(b)),{});h+='<div class="scn"><p>'+scSumB(a)+'</p><p>'+scSumB(b)+'</p><p class="src">'+r.reasons.map(scH).join('. ')+'.'+(r.veto.length?' Warning: '+scH(r.veto.join(' and '))+' differs.':'')+'</p><div class="scb2"><button class="dx" onclick="scDpDo('+i+',1)">Same baby</button> <button class="dx" onclick="scDpDo('+i+',0)">Different babies</button></div></div>'});return h}
+function scDpDo(i,y){const p=scDpL()[i];if(!p)return;if(y){if(!confirm('Join these two records into one? Entries from both are kept.'))return;const k=p[0]<p[1]?p[0]:p[1];scLink(k,k==p[0]?p[1]:p[0],1)}else{SCD.dn=SCD.dn||[];SCD.dn.push(scPair(p[0],p[1]))}scSave();const m=y?'Joined.':'Kept as two babies.';if(scDpL().length){SC.msg=m;scRender()}else{scGo('list',null);SC.msg=m;scRender()}}
+function scDupV(){const q=SC.pend;if(!q)return scList();const r=CLKID.find(scIx(null),q.rec);
+ let h='<div class="scb2"><button class="dx" onclick="scGo(\'newb\',null)">‹ Back to the form</button></div><h3>Is this baby already on the list?</h3><p class="src">You are adding:</p><div class="scn"><p>'+scSumB(q.o)+'</p></div><p class="src">Already on the list:</p>';
+ r.candidates.forEach(c=>{const b=SCD.b[c.record._id];if(!b)return;h+='<div class="scn"><p>'+scSumB(b)+'</p><p class="src">'+c.reasons.map(scH).join('. ')+'.</p><button class="dx" onclick="scGo(\'baby\',\''+b.id+'\')">Open this baby</button></div>'});
+ return h+'<button class="dx" onclick="scBabyCommit()">This is a different baby: add</button>'}
+function scBabyCommit(){const q=SC.pend;if(!q)return;SC.pend=null;const o=Object.assign({id:scNewId(),st:'in'},q.o,{u:Date.now()});SCD.b[o.id]=o;scSave();scGo('baby',o.id);SC.msg='Saved.';scRender()}
 function scKey(b){return String(b.n||'').toLowerCase().replace(/\s+/g,' ').trim()+'|'+b.bd+'|'+b.bw}
 function scRekey(o,n){const b=SCD.b[o];if(!b)return;delete SCD.b[o];b.id=n;SCD.b[n]=b;Object.keys(SCD.t).forEach(k=>{const t=SCD.t[k];if(t.b==o){delete SCD.t[k];t.b=n;const nk=scTk(n,t),x=SCD.t[nk];if(!x||(t.u||0)>(x.u||0))SCD.t[nk]=t}})}
-function scMerge(P){let nb=0,ne=0,kp=0;const map={};
- (P.b||[]).forEach(rb=>{if(!rb||!rb.id||!rb.n||!rb.bd)return;let lb=SCD.b[rb.id];
+function scMerge(P){let nb=0,ne=0,kp=0,dp=0;const map={};SCD.lk=SCD.lk||{};if(P.lk&&typeof P.lk=='object')Object.keys(P.lk).forEach(d=>{const k=P.lk[d];if(typeof k!='string'||d==k)return;if(!SCD.lk[d])SCD.lk[d]=k;if(SCD.b[d]&&SCD.b[k])scLink(k,d,1)});
+ (P.b||[]).forEach(rb=>{if(!rb||!rb.id||!rb.n||!rb.bd)return;let lb=SCD.b[rb.id];if(!lb&&SCD.lk[rb.id]&&SCD.b[SCD.lk[rb.id]]){map[rb.id]=SCD.lk[rb.id];lb=SCD.b[map[rb.id]]}
   if(!lb){const m=Object.values(SCD.b).find(x=>x.id!=rb.id&&scKey(x)==scKey(rb));if(m){if(rb.id<m.id){scRekey(m.id,rb.id);lb=SCD.b[rb.id]}else{map[rb.id]=m.id;lb=m}}}
-  if(!lb){if(rb.st=='out'&&rb.dd&&scDay(rb.dd,scToday())>SCKEEP)return;SCD.b[rb.id]=Object.assign({},rb);nb++}else{let ch=0;const leg=rb.su==null;if((rb.u||0)>(lb.u||0)){const keep={};SCSS.forEach(k=>keep[k]=lb[k]);const su=lb.su,id=lb.id;Object.assign(lb,rb,{id:id});if(!leg){SCSS.forEach(k=>{if(keep[k]===undefined)delete lb[k];else lb[k]=keep[k]});if(su==null)delete lb.su;else lb.su=su}ch=1}
+  if(!lb){if(rb.st=='out'&&rb.dd&&scDay(rb.dd,scToday())>SCKEEP)return;let sus=null;if(scPk()=='scbu'){const r=CLKID.find(scIx(rb.id),scRec(rb)),c=r.candidates[0];if(c&&r.band!='new'&&SCD.b[c.record._id]&&(SCD.dn||[]).indexOf(scPair(rb.id,c.record._id))<0)sus=c.record._id}SCD.b[rb.id]=Object.assign({},rb);nb++;if(sus){SCD.dp=SCD.dp||[];SCD.dp.push([rb.id,sus]);dp++}}else{let ch=0;const leg=rb.su==null;if((rb.u||0)>(lb.u||0)){const keep={};SCSS.forEach(k=>keep[k]=lb[k]);const su=lb.su,id=lb.id;Object.assign(lb,rb,{id:id});if(!leg){SCSS.forEach(k=>{if(keep[k]===undefined)delete lb[k];else lb[k]=keep[k]});if(su==null)delete lb.su;else lb.su=su}ch=1}
    if(!leg&&(rb.su||0)>(lb.su||0)){SCSS.forEach(k=>{if(rb[k]===undefined)delete lb[k];else lb[k]=rb[k]});lb.su=rb.su;ch=1}nb+=ch}});
- (P.t||[]).forEach(t=>{if(!t||!t.b||!t.d)return;const bid=map[t.b]||t.b;if(!SCD.b[bid])return;const k=scTk(bid,t),l=SCD.t[k];if(!l||(t.u||0)>(l.u||0)){SCD.t[k]=Object.assign({},t,{b:bid});ne++}else kp++});
- return{nb:nb,ne:ne,kp:kp}}
+ (P.t||[]).forEach(t=>{if(!t||!t.b||!t.d)return;const bid=map[t.b]||SCD.lk[t.b]||t.b;if(!SCD.b[bid])return;const k=scTk(bid,t),l=SCD.t[k];if(!l||(t.u||0)>(l.u||0)){SCD.t[k]=Object.assign({},t,{b:bid});ne++}else kp++});
+ return{nb:nb,ne:ne,kp:kp,dp:dp}}
 async function scImportAny(){const txt=document.getElementById('sc_in').value;if(/CLK-XFER:/.test(txt)){SC.xt=txt;SC.xd=null;return scGo('xin',null)}const re=/CLK-DATA:1:([0-9a-f]{6}):([0-9a-f]{4}):([a-z0-9]{6}):(\d+):([zj]):([A-Za-z0-9+\/=]+):([A-Za-z0-9+\/=]+)(?::([A-Za-z0-9+\/=]{22,24}))?/g,M=[];let m,out=[],tokMsg='';
  while((m=re.exec(txt)))M.push(m);const hasTok=/CLK-TOKEN:/.test(txt);
  const fail=e=>{SC.msg=String(e.message||e);scRender();const a=document.getElementById('sc_in');if(a)a.value=txt};
  if(!M.length&&!hasTok)return fail('No token or update found in what you pasted. Copy the whole message, including its long last line.');
  if(hasTok){try{const r=await scTokenIn(txt);tokMsg=r.dup?'You already have that token. ':'Token accepted for '+r.w.n+'. '}catch(e){return fail(e)}}
- let last=null,nb=0,ne=0,kp=0,who=[],gaps=[];
+ let last=null,nb=0,ne=0,kp=0,dpn=0,who=[],gaps=[];
  try{const by={};for(const x of M){const P=await scDecW(x);(by[x[1]]=by[x[1]]||[]).push(P)}
   for(const wid in by){if(SC.w!=wid||SC.locked||!SCDEK)await scOpen(wid);if(SC.locked)throw new Error('That ward is locked. Enter the current token first.');last=wid;const sd=new Set();
-   for(const P of by[wid]){const r=scMerge(P);if(P.cfg&&P.cfg.u&&(!SCM.w[wid].cfg||P.cfg.u>SCM.w[wid].cfg.u)){SCM.w[wid].cfg=P.cfg;scMSave()}nb+=r.nb;ne+=r.ne;kp+=r.kp;if(P.by&&who.indexOf(P.by)<0)who.push(P.by);if(P.sid&&P.sid!=SCM.dev){const q=SCD.sq[P.sid]=SCD.sq[P.sid]||{n:'',s:[]};if(P.by)q.n=P.by;if(q.s.indexOf(P.seq)<0)q.s.push(P.seq);sd.add(P.sid)}}
+   for(const P of by[wid]){const r=scMerge(P);if(P.cfg&&P.cfg.u&&(!SCM.w[wid].cfg||P.cfg.u>SCM.w[wid].cfg.u)){SCM.w[wid].cfg=P.cfg;scMSave()}nb+=r.nb;ne+=r.ne;kp+=r.kp;dpn+=r.dp||0;if(P.by&&who.indexOf(P.by)<0)who.push(P.by);if(P.sid&&P.sid!=SCM.dev){const q=SCD.sq[P.sid]=SCD.sq[P.sid]||{n:'',s:[]};if(P.by)q.n=P.by;if(q.s.indexOf(P.seq)<0)q.s.push(P.seq);sd.add(P.sid)}}
    sd.forEach(sid=>{const q=SCD.sq[sid],mx=Math.max.apply(null,q.s),ms=[];for(let i=1;i<=mx;i++)if(q.s.indexOf(i)<0)ms.push(i);if(ms.length)gaps.push((q.n||'A colleague')+': update '+ms.slice(0,6).map(x=>'#'+x).join(', ')+' not received')});
    scPurge();scSave()}
   await SCQ}catch(e){return fail(e)}
- const msg=tokMsg+(M.length?'Loaded'+(who.length?' from '+who.join(', '):'')+': '+nb+' '+SCNOUN(nb)+' and '+ne+(ne==1?' entry':' entries')+' updated'+(kp?'; '+kp+' entries on this phone were newer and were kept':'')+'.'+(gaps.length?' Missing: '+gaps.join('; ')+'. Ask them to share the whole ward.':''):'');
+ const msg=tokMsg+(M.length?'Loaded'+(who.length?' from '+who.join(', '):'')+': '+nb+' '+SCNOUN(nb)+' and '+ne+(ne==1?' entry':' entries')+' updated'+(kp?'; '+kp+' entries on this phone were newer and were kept':'')+'.'+(dpn?' '+dpn+' possible duplicate '+(dpn==1?'baby':'babies')+' to check: see the banner on the list.':'')+(gaps.length?' Missing: '+gaps.join('; ')+'. Ask them to share the whole ward.':''):'');
  if(last)scGo('list',null);else if(hasTok){const wid=Object.keys(SCM.w).pop();await scOpen(wid);scGo(SC.locked?'locked':'list',null)}SC.msg=msg;scRender()}
 function scLeaveWard(){const w=SCM.w[SC.w];if(!w||!confirm('Remove '+w.n+' from this phone, with its patients and tokens'+(w.lead?' and your member list':'')+'? This cannot be undone.'))return;try{localStorage.removeItem('scw_d_'+w.id)}catch(e){}delete SCM.w[w.id];scMSave();SC.w=null;SCDEK=null;SCD={b:{},t:{},ls:0,sq:{},l:{}};scGo('wards',null);SC.msg='Ward removed from this phone.';scRender()}
 /* ---- v0.259: wards, tokens and encryption ---- */
