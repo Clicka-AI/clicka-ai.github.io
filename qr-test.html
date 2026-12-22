@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>clicka.ai QR test</title>
+<style>body{font:16px system-ui,sans-serif;margin:12px;max-width:560px}button{font-size:16px;padding:10px 14px;margin:4px 4px 4px 0}.card{border:1px solid #bbb;border-radius:8px;padding:10px;margin:10px 0}#log div{padding:2px 0}.ok{color:#166534}.bad{color:#b91c1c}svg{max-width:100%;height:auto;background:#fff}</style></head><body>
+<h2>clicka.ai QR test</h2>
+<p>This page only tests QR codes. It holds no patient data and sends nothing anywhere. Do the steps in order on the tablet you want to test, and tell me what the log at the bottom says.</p>
+<div class="card"><b>Step 1: can this browser read QR codes?</b><div><button onclick="chk()">Check</button></div></div>
+<div class="card"><b>Step 2: show a code and scan it with this same tablet</b><p>Choose a size, then press Show. To scan it, you need a second device (a phone) to show the code, or print it. Point this tablet's camera at the code on the other screen.</p>
+<div><button onclick="show(120)">Show small (120 characters)</button><button onclick="show(300)">Show medium (300)</button><button onclick="show(400)">Show large (400)</button></div>
+<div id="qr"></div><div><button onclick="scan()">Scan with this tablet's camera</button><button onclick="stop()">Stop camera</button></div><video id="v" playsinline muted style="width:100%;max-width:360px;background:#000;display:none"></video></div>
+<div class="card"><b>Log</b><div id="log"></div></div>
+<script>
+function gQrMake(text){const data=Array.from(new TextEncoder().encode(text)),EC=[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24],NB=[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10],
+ raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const a=Math.floor(v/7)+2;r-=(25*a-10)*a-55;if(v>=7)r-=36}return r};
+ let ver=1;for(;ver<=15;ver++){const cp=Math.floor(raw(ver)/8)-EC[ver]*NB[ver];if(data.length*8+4+(ver<10?8:16)<=cp*8)break}
+ if(ver>15)throw new Error('Too long for a QR code');
+ const size=ver*4+17,rawcw=Math.floor(raw(ver)/8),cap=rawcw-EC[ver]*NB[ver],bb=[],put=(v,n)=>{for(let i=n-1;i>=0;i--)bb.push((v>>>i)&1)};
+ put(4,4);put(data.length,ver<10?8:16);data.forEach(d=>put(d,8));put(0,Math.min(4,cap*8-bb.length));while(bb.length%8)bb.push(0);for(let p=0xEC;bb.length<cap*8;p^=0xEC^0x11)put(p,8);
+ const cw=[];for(let i=0;i<bb.length;i+=8){let x=0;for(let j=0;j<8;j++)x=(x<<1)|bb[i+j];cw.push(x)}
+ const ex=new Array(512),lg=new Array(256);let x=1;for(let i=0;i<255;i++){ex[i]=x;lg[x]=i;x<<=1;if(x&256)x^=0x11D}for(let i=255;i<512;i++)ex[i]=ex[i-255];
+ const mul=(a,b)=>a&&b?ex[lg[a]+lg[b]]:0,gen=n=>{let g=[1];for(let i=0;i<n;i++){const ng=new Array(g.length+1).fill(0);for(let j=0;j<g.length;j++){ng[j]^=g[j];ng[j+1]^=mul(g[j],ex[i])}g=ng}return g},
+ rem=(d,g)=>{const r=new Array(g.length-1).fill(0);for(const b of d){const f=b^r.shift();r.push(0);for(let i=0;i<r.length;i++)r[i]^=mul(g[i+1],f)}return r};
+ const nb=NB[ver],ecl=EC[ver],ns=nb-rawcw%nb,sl=Math.floor(rawcw/nb),g=gen(ecl),bl=[];let k=0;
+ for(let i=0;i<nb;i++){const dl=sl-ecl+(i<ns?0:1),d=cw.slice(k,k+dl);k+=dl;bl.push({d:d,e:rem(d,g)})}
+ const out=[];for(let i=0;i<=sl-ecl;i++)bl.forEach(b=>{if(i<b.d.length)out.push(b.d[i])});for(let i=0;i<ecl;i++)bl.forEach(b=>out.push(b.e[i]));
+ const M=[],F=[];for(let i=0;i<size;i++){M.push(new Array(size).fill(false));F.push(new Array(size).fill(false))}
+ const set=(x,y,v)=>{if(x>=0&&x<size&&y>=0&&y<size){M[y][x]=v;F[y][x]=true}},bit=(v,i)=>((v>>>i)&1)==1;
+ for(let i=0;i<size;i++){set(6,i,i%2==0);set(i,6,i%2==0)}
+ [[3,3],[size-4,3],[3,size-4]].forEach(p=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy));set(p[0]+dx,p[1]+dy,d!=2&&d!=4)}});
+ if(ver>1){const na=Math.floor(ver/7)+2,st=Math.ceil((ver*4+4)/(na*2-2))*2,ps=[6];for(let p=size-7;ps.length<na;p-=st)ps.splice(1,0,p);
+  for(let i=0;i<na;i++)for(let j=0;j<na;j++){if((i==0&&j==0)||(i==0&&j==na-1)||(i==na-1&&j==0))continue;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(ps[i]+dx,ps[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!=1)}}
+ if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const bits=(ver<<12)|r;for(let i=0;i<18;i++){const c=bit(bits,i),a=size-11+i%3,b=Math.floor(i/3);set(a,b,c);set(b,a,c)}}
+ const fmt=mk=>{const d=0<<3|mk;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const bits=((d<<10)|r)^0x5412;
+  for(let i=0;i<=5;i++)set(8,i,bit(bits,i));set(8,7,bit(bits,6));set(8,8,bit(bits,7));set(7,8,bit(bits,8));for(let i=9;i<15;i++)set(14-i,8,bit(bits,i));
+  for(let i=0;i<8;i++)set(size-1-i,8,bit(bits,i));for(let i=8;i<15;i++)set(8,size-15+i,bit(bits,i));set(8,size-8,true)};
+ fmt(0);
+ let ix=0;for(let right=size-1;right>=1;right-=2){if(right==6)right=5;for(let v=0;v<size;v++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)==0,y=up?size-1-v:v;if(!F[y][x]&&ix<out.length*8){M[y][x]=bit(out[ix>>>3],7-(ix&7));ix++}}}
+ const MK=[(x,y)=>(x+y)%2==0,(x,y)=>y%2==0,(x,y)=>x%3==0,(x,y)=>(x+y)%3==0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2==0,(x,y)=>x*y%2+x*y%3==0,(x,y)=>(x*y%2+x*y%3)%2==0,(x,y)=>((x+y)%2+x*y%3)%2==0];
+ const pen=m=>{let r=0;for(let t=0;t<2;t++)for(let a=0;a<size;a++){let run=1;for(let b=1;b<size;b++){const c=t?m[b][a]:m[a][b],p=t?m[b-1][a]:m[a][b-1];if(c==p){run++;if(run==5)r+=3;else if(run>5)r++}else run=1}}
+  let dk=0;for(let y=0;y<size;y++)for(let x=0;x<size;x++){if(m[y][x])dk++;if(y<size-1&&x<size-1&&m[y][x]==m[y][x+1]&&m[y][x]==m[y+1][x]&&m[y][x]==m[y+1][x+1])r+=3}
+  return r+(Math.ceil(Math.abs(dk*20-size*size*10)/(size*size))-1)*10};
+ let best=null,bp=1e9,bm=0;for(let mk=0;mk<8;mk++){const m0=M.map(r=>r.slice());for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!F[y][x]&&MK[mk](x,y))M[y][x]=!M[y][x];fmt(mk);const p=pen(M);if(p<bp){bp=p;best=M.map(r=>r.slice())}for(let y=0;y<size;y++)for(let x=0;x<size;x++)M[y][x]=m0[y][x]}
+ return best}
+
+var cur='',stream=null,run=0;
+function L(t,c){var d=document.createElement('div');d.className=c||'';d.textContent=new Date().toLocaleTimeString()+'  '+t;document.getElementById('log').appendChild(d)}
+function mkText(n){var A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789-_',s='CLK-TEST:';for(var i=s.length;i<n;i++)s+=A[Math.floor(Math.random()*A.length)];return s}
+function svg(m){var n=m.length,q=4,d='';m.forEach(function(r,y){r.forEach(function(c,x){if(c)d+='M'+(x+q)+' '+(y+q)+'h1v1h-1z'})});return '<svg viewBox="0 0 '+(n+2*q)+' '+(n+2*q)+'" width="'+((n+2*q)*Math.max(4,Math.floor(320/(n+2*q))))+'"><path d="'+d+'"/></svg>'}
+function show(n){cur=mkText(n);try{var m=gQrMake(cur);document.getElementById('qr').innerHTML=svg(m);L('Showing a code of '+n+' characters ('+m.length+' by '+m.length+' squares).')}catch(e){L('Could not make the code: '+e.message,'bad')}}
+function chk(){L('Camera access: '+(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?'yes':'NO'),navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?'ok':'bad');
+ if(window.BarcodeDetector){L('Built-in QR reader: yes','ok');try{BarcodeDetector.getSupportedFormats().then(function(f){L('Formats it reads: '+f.join(', '),f.indexOf('qr_code')>=0?'ok':'bad')})}catch(e){}}else L('Built-in QR reader: NO. Scanning inside clicka.ai will not work on this tablet; the camera app may still read codes.','bad');
+ L('Browser: '+navigator.userAgent)}
+async function scan(){if(!window.BarcodeDetector){L('No built-in QR reader on this browser.','bad');return}try{var det=new BarcodeDetector({formats:['qr_code']});stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});var v=document.getElementById('v');v.style.display='block';v.srcObject=stream;await v.play();run=1;L('Camera on. Point it at a code.');var t0=Date.now();
+ var loop=async function(){if(!run)return;try{var r=await det.detect(v);if(r.length&&r[0].rawValue){var ok=r[0].rawValue===cur;L('Read '+r[0].rawValue.length+' characters after '+((Date.now()-t0)/1000).toFixed(1)+' s. '+(cur?(ok?'It matches the code shown.':'It does NOT match the code shown here (it may be another code).'):'(No code was shown on this tablet to compare.)'),ok?'ok':'');stop();return}}catch(e){}setTimeout(loop,200)};loop()}catch(e){L('Camera error: '+e.message,'bad')}}
+function stop(){run=0;try{if(stream)stream.getTracks().forEach(function(t){t.stop()})}catch(e){}stream=null;document.getElementById('v').style.display='none'}
+</script></body></html>
